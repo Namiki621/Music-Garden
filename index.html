@@ -447,7 +447,7 @@ goldSeed:{name:'なぞの金のタネ',gardenName:'なみきせんせー',target
 function isSeasonalActive(seasonKey){var t=new Date();if(seasonKey==='halloween')return t.getMonth()===9;if(seasonKey==='christmas')return t.getMonth()===11&&t.getDate()<=25;if(seasonKey==='newyear')return t.getMonth()===0&&t.getDate()<=17;return true;}
 function hwOffNote(){var t=new Date();var em='';if(t.getMonth()===10&&t.getDate()<=7)em='🎃👻 ハロウィン';else if(t.getMonth()===11&&t.getDate()>=26)em='🎄 クリスマス';else if(t.getMonth()===0&&t.getDate()>=18&&t.getDate()<=24)em='🎍 お正月';else return '';return '<div style="margin:10px 0 2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid #F0C98A;text-align:center;font-size:13px;font-weight:700;color:#8A5A1E;">'+em+'はおやすみ中。<br>また'+rb('来年','らいねん')+'ね！</div>';} function xmasTeaser(){var t=new Date();if(t.getMonth()===11&&t.getDate()>=26)return '🎍 1'+rb('月','がつ')+'1'+rb('日','にち')+'から<br>お'+rb('正月','しょうがつ')+'イベントが'+rb('始','はじ')+'まるよ！';if(!(t.getMonth()===10&&t.getDate()>=24))return null;return '🎄 12'+rb('月','がつ')+'1'+rb('日','にち')+'から<br>クリスマスイベントが'+rb('始','はじ')+'まるよ！';}
 
-var OMIKUJI=[{n:'大吉',w:15,gold:true,m:'さいこうの日！いいことが ありそう✨'},{n:'中吉',w:30,m:'いい一日に なりそう！'},{n:'小吉',w:30,m:'こつこつが ちから。いい感じ！'},{n:'吉',w:25,m:'のんびり いこうね。'}];
+var OMIKUJI=[{n:'大吉',w:15,gold:true,m:['よくやった！今日は無敵だ！','今日の練習、最高！','その1回が明日につながる！']},{n:'中吉',w:30,m:['普通にできた、が強い！','今日もちゃんと前進！','できた分だけ育ってる！']},{n:'小吉',w:30,m:['コツコツ、ちゃんと効いてる！','今日の1回も大事！','伸びしろ、まだまだある！']},{n:'吉',w:25,m:['ひとつ前に進んだ！','今日もいい練習だった！','今日やった自分、えらい！']}];
 var OMI_LUCKY=['ト音記号','メトロノーム','ドの音','ピアノの黒鍵','スタッカート','ト長調','ヘ音記号','ペダル'];
 function nyActive(){return isSeasonalActive('newyear');}
 function nyEnsure(){var y=new Date().getFullYear();if(!state.ny||state.ny.y!==y){var keep=(state.ny&&state.ny.gold===1)?1:0;state.ny={y:y,run:0,last:'',pochi:'',gold:keep};}return state.ny;}
@@ -479,11 +479,11 @@ var img=o.querySelector('#omiImg');img.className='ny-main ny-shake';
 setTimeout(function(){
 var tot=0;OMIKUJI.forEach(function(x){tot+=x.w;});var r=Math.random()*tot,acc=0,pick=OMIKUJI[OMIKUJI.length-1];
 for(var i=0;i<OMIKUJI.length;i++){acc+=OMIKUJI[i].w;if(r<=acc){pick=OMIKUJI[i];break;}}
-var lucky=OMI_LUCKY[Math.floor(Math.random()*OMI_LUCKY.length)];
+var lucky=OMI_LUCKY[Math.floor(Math.random()*OMI_LUCKY.length)];var msg=pick.m[Math.floor(Math.random()*pick.m.length)];
 var bonus=null;
 if(pick.gold){bonus=nyPickAnimal();if(bonus&&state.discovered.indexOf(bonus.k)===-1){state.discovered.push(bonus.k);save();}}
 o.innerHTML='<div class="ny-paper ny-pop"><img src="'+(pick.gold?NY_PAPER_GOLD:NY_PAPER)+'" alt=""><span class="ny-res">'+pick.n+'</span></div>'+
-'<div class="ny-t">'+pick.m+'</div><div class="ny-hint">ラッキーなもの：'+lucky+'</div>'+
+'<div class="ny-t">'+msg+'</div><div class="ny-hint">ラッキーなもの：'+lucky+'</div>'+
 (bonus?'<div class="ny-bonus ny-pop">お正月の おともだちが やってきた！<br>'+(bonus.k==='shishi'?'<span class="ny-sway">'+animalGlyph(bonus,90)+'</span>':animalGlyph(bonus,90))+'<br><b>'+bonus.name+'</b></div>':'')+
 '<button class="btn compact" id="omiOk">とじる</button>';
 o.querySelector('#omiOk').onclick=function(e){e.stopPropagation();nyClose(o);var b=document.getElementById('omiBtn');if(b)b.style.display='none';};
